@@ -394,16 +394,14 @@
                             <label class="text-xs font-bold text-red-100 uppercase tracking-wider mb-2 block">Budget Pembelian</label>
                             <select id="promoBudgetSelect" required class="w-full px-5 py-4 bg-[#7f1d1d]/70 border border-white/20 rounded-xl text-white focus:outline-none focus:border-sentul-accent transition appearance-none cursor-pointer">
                                 <option value="" disabled selected class="bg-gray-900 text-white">-- Pilih Budget --</option>
-                                <option value="1" class="bg-gray-900 text-white">Rp 1 M - 1.2 M</option>
-                                <option value="2" class="bg-gray-900 text-white">Rp 1.2 M - 1.5 M</option>
-                                <option value="3" class="bg-gray-900 text-white">Rp 1.5 M - 1.8 M</option>
-                                <option value="4" class="bg-gray-900 text-white">Rp 1.8 M - 2 M</option>
-                                <option value="5" class="bg-gray-900 text-white">Rp 2 M - 2.5 M</option>
-                                <option value="6" class="bg-gray-900 text-white">Rp 2.5 M - 3 M</option>
+                                <option value="1" class="bg-gray-900 text-white">Rp 800 Juta - 1.5 M</option>
+                                <option value="2" class="bg-gray-900 text-white">Rp 1.5 M - 2 M</option>
+                                <option value="3" class="bg-gray-900 text-white">Rp 2 M - 3 M</option>
+                                <option value="4" class="bg-gray-900 text-white">Rp 3 M - 4 M</option>
                             </select>
                         </div>
                         <div>
-                            <label class="text-xs font-bold text-red-100 uppercase tracking-wider mb-2 block">Pilih Jenis Hunian</label>
+                            <label class="text-xs font-bold text-red-100 uppercase tracking-wider mb-2 block">Pilih Jenis Hunian / Properti</label>
                             <select id="promoProjectSelect" required class="w-full px-5 py-4 bg-[#7f1d1d]/70 border border-white/20 rounded-xl text-white focus:outline-none focus:border-sentul-accent transition appearance-none cursor-pointer disabled:opacity-50">
                                 <option value="" disabled selected class="bg-gray-900 text-white">-- Pilih Budget Terlebih Dahulu --</option>
                             </select>
@@ -558,13 +556,14 @@
                     </div>
                     <div class="p-5 flex-grow flex flex-col">
                         <div class="mb-4">
-                            <span class="text-[10px] text-gray-500 uppercase font-bold">Harga Saat Ini</span>
-                            <p class="text-xl font-extrabold text-sentul-primary">Rp 1 Miliar-an</p>
-                            <p class="text-[10px] text-red-500 italic mt-0.5">*Tipe 800 Jutaan Habis Terjual</p>
+                            <span class="text-[10px] text-gray-500 uppercase font-bold">Harga Mulai</span>
+                            <p class="text-xl font-extrabold text-sentul-primary">Start Rp 900 Jutaan</p>
                         </div>
                         <ul class="text-xs text-gray-600 mb-6 space-y-2 border-t border-gray-100 pt-4">
                             <li><i class="fas fa-check text-green-500 mr-2"></i> Rumah 1 Lantai (Ketinggian 325m mdpl)</li>
                             <li><i class="fas fa-check text-green-500 mr-2"></i> Tersedia: Non, Semi & Fully Furnished</li>
+                            <li><i class="fas fa-check text-green-500 mr-2"></i> Promo Free PPN 11% & Free Biaya Akad s/d 5%</li>
+                            <li><i class="fas fa-check text-green-500 mr-2"></i> Udara Sejuk Alami & Lingkungan Asri Pegunungan</li>
                         </ul>
                         <div class="mt-auto"><button onclick="scrollToPromoForm('Cluster Spring Residence (Rumah 1 Lantai)')" class="bg-sentul-primary text-white w-full py-2.5 rounded-lg text-sm font-bold hover:bg-sentul-secondary transition focus:outline-none">Pricelist & Detail</button></div>
                     </div>
@@ -578,12 +577,14 @@
                     </div>
                     <div class="p-5 flex-grow flex flex-col">
                         <div class="mb-4">
-                            <span class="text-[10px] text-gray-500 uppercase font-bold">Harga Mulai</span>
-                            <p class="text-xl font-extrabold text-sentul-primary">Rp 1.5 Miliar</p>
+                            <span class="text-[10px] text-red-500 uppercase font-bold">Promo Rumah 2 Lantai</span>
+                            <p class="text-xl font-extrabold text-sentul-primary">Start Rp 900 Jutaan</p>
                         </div>
                         <ul class="text-xs text-gray-600 mb-6 space-y-2 border-t border-gray-100 pt-4">
                             <li><i class="fas fa-check text-green-500 mr-2"></i> Tersedia Rumah 1 & 2 Lantai</li>
                             <li><i class="fas fa-check text-green-500 mr-2"></i> Fasilitas Cluster & 9 Thematic Park</li>
+                            <li><i class="fas fa-check text-green-500 mr-2"></i> Promo DP 0% & Free Biaya Akad s/d 5%</li>
+                            <li><i class="fas fa-check text-green-500 mr-2"></i> One Gate System dengan Keamanan 24 Jam</li>
                         </ul>
                         <div class="mt-auto"><button onclick="scrollToPromoForm('Cluster Spring Garden (Rumah 1 dan 2 Lantai)')" class="bg-sentul-light text-sentul-primary border border-sentul-primary/20 w-full py-2.5 rounded-lg text-sm font-bold hover:bg-sentul-primary hover:text-white transition focus:outline-none">Pricelist & Detail</button></div>
                     </div>
@@ -603,6 +604,8 @@
                         <ul class="text-xs text-gray-600 mb-6 space-y-2 border-t border-gray-100 pt-4">
                             <li><i class="fas fa-check text-green-500 mr-2"></i> Rumah 1 & 2 Lantai (Desain Scandinavian)</li>
                             <li><i class="fas fa-check text-green-500 mr-2"></i> Eksklusif Club House & Kontur Lembah</li>
+                            <li><i class="fas fa-check text-green-500 mr-2"></i> Selangkah ke Area Komersial Ruko Pancar Square 2</li>
+                            <li><i class="fas fa-check text-green-500 mr-2"></i> Pemandangan Langsung Gunung Pancar yang Asri</li>
                         </ul>
                         <div class="mt-auto"><button onclick="scrollToPromoForm('Cluster Spring Valley Ext. (Rumah 1 dan 2 Lantai - 90% Sold Out)')" class="bg-sentul-light text-sentul-primary border border-sentul-primary/20 w-full py-2.5 rounded-lg text-sm font-bold hover:bg-sentul-primary hover:text-white transition focus:outline-none">Pricelist & Detail</button></div>
                     </div>
@@ -623,8 +626,71 @@
                         <ul class="text-xs text-gray-600 mb-6 space-y-2 border-t border-gray-100 pt-4">
                             <li><i class="fas fa-check text-green-500 mr-2"></i> Rumah 2.5 Lantai dengan Rooftop</li>
                             <li><i class="fas fa-check text-green-500 mr-2"></i> Desain Modern Kontemporer</li>
+                            <li><i class="fas fa-check text-green-500 mr-2"></i> Dekat Akses Tol Sentul Selatan, AEON Mall & RS EMC</li>
+                            <li><i class="fas fa-check text-green-500 mr-2"></i> Carport Luas & Tata Ruang Keluarga Fungsional</li>
                         </ul>
                         <div class="mt-auto"><button onclick="scrollToPromoForm('Cluster Centronia (Rumah Premium 2.5 Lantai - Rooftop)')" class="bg-sentul-light text-sentul-primary border border-sentul-primary/20 w-full py-2.5 rounded-lg text-sm font-bold hover:bg-sentul-primary hover:text-white transition focus:outline-none">Pricelist & Detail</button></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5. Uptown Park & 6. Ruko Pancar Square 2 -->
+            <div class="grid md:grid-cols-2 gap-6 mt-8">
+                <!-- Uptown Park @ CBD Sentul -->
+                <div class="property-card bg-white rounded-3xl overflow-hidden shadow-lg border border-gray-100 flex flex-col">
+                    <div class="h-60 overflow-hidden relative">
+                        <div class="absolute top-4 right-4 z-10 bg-sentul-primary text-white text-[10px] font-bold px-3 py-1 rounded-md uppercase tracking-wider shadow">Luxury @ CBD Sentul</div>
+                        <img src="images/UptownPark.jpg" onerror="this.onerror=null;this.src='https://placehold.co/800x500/1a365d/ffffff?text=Uptown+Park+%40+CBD+Sentul';" alt="Uptown Park @ CBD Sentul" class="img-zoom w-full h-full object-cover transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+                        <h3 class="absolute bottom-4 left-5 text-2xl font-extrabold text-white drop-shadow-md">Uptown Park @ CBD Sentul</h3>
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col">
+                        <div class="flex flex-wrap items-baseline justify-between gap-2 mb-4">
+                            <div>
+                                <span class="text-[10px] text-gray-500 uppercase font-bold block">Harga Mulai</span>
+                                <p class="text-2xl font-extrabold text-sentul-primary">Rp 4 Miliar</p>
+                            </div>
+                            <span class="text-[11px] font-bold text-amber-700 bg-amber-50 border border-amber-200 px-3 py-1 rounded-full">Tipe 8, 10 & 12 Signature</span>
+                        </div>
+                        <p class="text-xs text-gray-500 mb-4 leading-relaxed">Hunian mewah bergaya <em>Tropical Modern</em> 2 lantai tepat di jantung CBD Sentul dengan privasi tinggi dan konektivitas utama.</p>
+                        <ul class="text-xs text-gray-600 mb-6 space-y-2 border-t border-gray-100 pt-4">
+                            <li><i class="fas fa-check text-green-500 mr-2"></i> <strong>3 Menit Jalan Kaki</strong> ke AEON Mall, 5 Menit ke IKEA & RS EMC</li>
+                            <li><i class="fas fa-check text-green-500 mr-2"></i> LT 120–240 m² / LB 149–283 m² (4+1 Kamar Tidur)</li>
+                            <li><i class="fas fa-check text-green-500 mr-2"></i> Smart Home System, Smart CCTV, Solar Water Heater & 5 Unit AC</li>
+                            <li><i class="fas fa-check text-green-500 mr-2"></i> Private Clubhouse, Jungle Trail, Health Garden & Basketball 3-on-3</li>
+                        </ul>
+                        <div class="mt-auto">
+                            <button onclick="scrollToPromoForm('Uptown Park @ CBD Sentul (Rumah Mewah 2 Lantai - Mulai 4 M)')" class="bg-sentul-primary text-white w-full py-3 rounded-xl text-sm font-bold hover:bg-sentul-secondary transition focus:outline-none shadow-md">Pricelist & Detail Uptown Park</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ruko Pancar Square 2 -->
+                <div class="property-card bg-white rounded-3xl overflow-hidden shadow-lg border border-gray-100 flex flex-col">
+                    <div class="h-60 overflow-hidden relative">
+                        <div class="absolute top-4 right-4 z-10 bg-sentul-secondary text-white text-[10px] font-bold px-3 py-1 rounded-md uppercase tracking-wider shadow">Commercial & Lifestyle</div>
+                        <img src="images/PancarSquare2.jpg" onerror="this.onerror=null;this.src='https://placehold.co/800x500/991b1b/ffffff?text=Ruko+Pancar+Square+2';" alt="Ruko Pancar Square 2" class="img-zoom w-full h-full object-cover transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+                        <h3 class="absolute bottom-4 left-5 text-2xl font-extrabold text-white drop-shadow-md">Ruko Pancar Square 2</h3>
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col">
+                        <div class="flex flex-wrap items-baseline justify-between gap-2 mb-4">
+                            <div>
+                                <span class="text-[10px] text-gray-500 uppercase font-bold block">Harga Mulai</span>
+                                <p class="text-2xl font-extrabold text-sentul-primary">Rp 1.9 Miliar</p>
+                            </div>
+                            <span class="text-[11px] font-bold text-red-700 bg-red-50 border border-red-200 px-3 py-1 rounded-full">Ruko 2 & 3 Lantai (Std/Hoek)</span>
+                        </div>
+                        <p class="text-xs text-gray-500 mb-4 leading-relaxed">Kawasan komersial berkonsep <em>lifestyle & F&amp;B</em> dengan pemandangan langsung Gunung Pancar dan pasar captive yang sudah terbentuk.</p>
+                        <ul class="text-xs text-gray-600 mb-6 space-y-2 border-t border-gray-100 pt-4">
+                            <li><i class="fas fa-check text-green-500 mr-2"></i> <strong>Dikelilingi 3.000+ Hunian</strong> & Selangkah dari Cluster Spring Valley</li>
+                            <li><i class="fas fa-check text-green-500 mr-2"></i> Pilihan 2 & 3 Lantai (4.5x15m & 6x15m Hoek, LB 101–177 m²)</li>
+                            <li><i class="fas fa-check text-green-500 mr-2"></i> Area Outdoor Seating, Garden Terrace & Rooftop Dining View Gunung</li>
+                            <li><i class="fas fa-check text-green-500 mr-2"></i> Parkir Luas, Utilitas Bawah Tanah & Serah Terima 18 Bulan</li>
+                        </ul>
+                        <div class="mt-auto">
+                            <button onclick="scrollToPromoForm('Ruko Pancar Square 2 (Komersial 2 & 3 Lantai - Mulai 1.9 M)')" class="bg-sentul-secondary text-white w-full py-3 rounded-xl text-sm font-bold hover:bg-sentul-primary transition focus:outline-none shadow-md">Pricelist & Detail Ruko Pancar Square 2</button>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -637,10 +703,16 @@
                         <img src="images/Saffron.jpg" alt="Apartemen Saffron" class="img-zoom w-full h-full object-cover transition-transform duration-500">
                     </div>
                     <div class="p-8 md:w-7/12 flex flex-col justify-center">
-                        <h3 class="text-3xl font-bold text-sentul-primary mb-2">Apartemen Saffron</h3>
+                        <div class="flex flex-wrap items-baseline justify-between gap-2 mb-3">
+                            <h3 class="text-3xl font-bold text-sentul-primary">Apartemen Saffron</h3>
+                            <div>
+                                <span class="text-[10px] text-gray-500 uppercase font-bold block md:text-right">Harga Mulai</span>
+                                <p class="text-2xl font-extrabold text-sentul-primary">Start Rp 800 Jutaan</p>
+                            </div>
+                        </div>
                         <p class="text-sm text-gray-500 mb-4">Apartemen Premium dengan akses langsung ke AEON MALL Sentul City. Pilihan tepat untuk gaya hidup modern dan investasi cerdas yang sangat menguntungkan.</p>
                         
-                        <div class="grid grid-cols-2 gap-4 mb-6 pt-4 border-t border-gray-100">
+                        <div class="grid grid-cols-2 gap-4 mb-4 pt-4 border-t border-gray-100">
                             <div>
                                 <span class="text-xs text-gray-400 block font-bold uppercase">Tipe Unit</span>
                                 <span class="text-sm font-semibold text-gray-700">Studio, 1BR, 2BR</span>
@@ -650,6 +722,13 @@
                                 <span class="text-sm font-semibold text-gray-700">Direct Access to Mall</span>
                             </div>
                         </div>
+
+                        <ul class="text-xs text-gray-600 mb-6 space-y-2 border-t border-gray-100 pt-4">
+                            <li><i class="fas fa-check text-green-500 mr-2"></i> <strong>Direct Access Langsung</strong> ke AEON Mall Sentul City</li>
+                            <li><i class="fas fa-check text-green-500 mr-2"></i> Fasilitas Resort: Infinity Pool, Gym & Sky Garden</li>
+                            <li><i class="fas fa-check text-green-500 mr-2"></i> Selangkah ke IKEA, RS EMC & Exit Tol Sentul Selatan</li>
+                            <li><i class="fas fa-check text-green-500 mr-2"></i> Potensi Sewa Tinggi, Ideal untuk Hunian & Investasi</li>
+                        </ul>
 
                         <button onclick="scrollToPromoForm('Apartemen Saffron (Apartemen Premium AEON Mall)')" class="bg-sentul-accent text-white px-6 py-3 rounded-lg font-bold w-max hover:bg-amber-600 transition shadow-lg focus:outline-none">Cek Harga & Ketersediaan Unit</button>
                     </div>
@@ -716,20 +795,22 @@
         const budgetSelect = document.getElementById('promoBudgetSelect');
         const projectSelect = document.getElementById('promoProjectSelect');
 
-        // Database Proyek dan kecocokannya dengan Level Budget (1-6)
+        // Database Proyek dan kecocokannya dengan Level Budget (1-4)
         const projectsData = [
-            { name: "Cluster Spring Residence (Rumah 1 Lantai)", budgets: ["1", "2", "3", "4", "5", "6"] },
-            { name: "Cluster Spring Garden (Rumah 1 dan 2 Lantai)", budgets: ["2", "3", "4", "5", "6"] },
-            { name: "Cluster Spring Valley Ext. (Rumah 1 dan 2 Lantai - 90% Sold Out)", budgets: ["2", "3", "4", "5", "6"] },
-            { name: "Apartemen Saffron (Apartemen Premium AEON Mall)", budgets: ["2", "3", "4", "5", "6"] },
-            { name: "Cluster Centronia (Rumah Premium 2.5 Lantai - Rooftop)", budgets: ["5", "6"] }
+            { name: "Apartemen Saffron (Apartemen Premium AEON Mall)", budgets: ["1", "2", "3", "4"] },
+            { name: "Cluster Spring Residence (Rumah 1 Lantai)", budgets: ["1", "2", "3", "4"] },
+            { name: "Cluster Spring Garden (Rumah 1 dan 2 Lantai)", budgets: ["1", "2", "3", "4"] },
+            { name: "Ruko Pancar Square 2 (Komersial 2 & 3 Lantai - Mulai 1.9 M)", budgets: ["2", "3", "4"] },
+            { name: "Cluster Spring Valley Ext. (Rumah 1 dan 2 Lantai - 90% Sold Out)", budgets: ["3", "4"] },
+            { name: "Cluster Centronia (Rumah Premium 2.5 Lantai - Rooftop)", budgets: ["3", "4"] },
+            { name: "Uptown Park @ CBD Sentul (Rumah Mewah 2 Lantai - Mulai 4 M)", budgets: ["4"] }
         ];
 
         budgetSelect.addEventListener('change', function() {
             const selectedBudget = this.value;
             
             // Bersihkan opsi lama (kecuali placeholder)
-            projectSelect.innerHTML = '<option value="" disabled selected class="bg-gray-900 text-white">-- Pilih Jenis Hunian --</option>';
+            projectSelect.innerHTML = '<option value="" disabled selected class="bg-gray-900 text-white">-- Pilih Jenis Hunian / Properti --</option>';
             projectSelect.disabled = false;
 
             // Tambahkan opsi yang sesuai budget
