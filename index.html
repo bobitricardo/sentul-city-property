@@ -423,12 +423,12 @@
 
                     <!-- Kolom Persetujuan Kebijakan Privasi & GDPR -->
                     <div class="pt-1">
-                        <label for="privacyConsent" class="flex items-start space-x-3 cursor-pointer select-none">
+                        <div class="flex items-start space-x-3 select-none">
                             <input type="checkbox" id="privacyConsent" required class="mt-1 h-5 w-5 rounded border-white/30 bg-white/10 text-sentul-accent focus:ring-sentul-accent cursor-pointer shrink-0">
                             <span class="text-xs sm:text-sm text-red-100 leading-relaxed">
-                                Saya menyetujui <a href="#" id="openPrivacyModal" class="text-yellow-300 underline font-bold hover:text-yellow-200 transition">Kebijakan Privasi &amp; GDPR</a> sentulcityproperty.info serta bersedia dihubungi oleh tim marketing terkait informasi properti ini.
+                                <label for="privacyConsent" class="cursor-pointer">Saya menyetujui </label><a href="javascript:void(0)" id="openPrivacyModal" role="button" class="text-yellow-300 underline font-bold hover:text-yellow-200 transition cursor-pointer">Kebijakan Privasi &amp; GDPR</a><label for="privacyConsent" class="cursor-pointer"> sentulcityproperty.info serta bersedia dihubungi oleh tim marketing terkait informasi properti ini.</label>
                             </span>
-                        </label>
+                        </div>
                     </div>
 
                     <button type="submit" id="promoSubmitBtn" disabled class="w-full bg-gradient-to-r from-sentul-accent to-yellow-500 text-sentul-primary font-extrabold text-lg py-4 rounded-xl shadow-[0_10px_20px_rgba(217,119,6,0.3)] hover:shadow-[0_15px_30px_rgba(217,119,6,0.5)] transition transform hover:-translate-y-1 mt-6 uppercase disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:translate-y-0 disabled:hover:shadow-none">
@@ -817,7 +817,7 @@
                         Jika Anda memiliki pertanyaan terkait Kebijakan Privasi ini atau ingin mengajukan permintaan akses/penghapusan data, silakan hubungi kami melalui e-mail:
                     </p>
                     <a href="mailto:info@sentulcityproperty.info" class="inline-block mt-2 font-extrabold text-sentul-primary underline hover:text-sentul-secondary transition">
-                        info@sentulcityproperty.info
+                        bobitricardo@gmail.com
                     </a>
                 </div>
             </div>
@@ -832,15 +832,40 @@
     </div>
 
     <script>
-// ... existing code ... -->
-        paymentSelect.addEventListener('change', function() {
-            const val = this.value;
-            if(val === 'Cash/Tunai') submitBtn.innerHTML = 'CEK DETAIL CASH SEKARANG';
-            else if(val === 'Bertahap 12x') submitBtn.innerHTML = 'CEK DETAIL BERTAHAP 12X SEKARANG';
-            else if(val === 'Bertahap 24x') submitBtn.innerHTML = 'CEK DETAIL BERTAHAP 24X SEKARANG';
-            else if(val === 'KPR') submitBtn.innerHTML = 'CEK DETAIL KPR SEKARANG';
-            else submitBtn.innerHTML = 'CEK DETAIL SEKARANG!';
+        // Toggle Mobile Menu
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
         });
+
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // -------------------------------------------------------------
+        // LOGIKA DYNAMIC DROPDOWN: FILTER PROYEK BERDASARKAN BUDGET
+        // -------------------------------------------------------------
+        const budgetSelect = document.getElementById('promoBudgetSelect');
+        const projectSelect = document.getElementById('promoProjectSelect');
+
+        // Database Proyek dan kecocokannya dengan Level Budget (1-4)
+        const projectsData = [
+            { name: "Apartemen Saffron (Apartemen Premium AEON Mall)", budgets: ["1", "2", "3", "4"] },
+            { name: "Cluster Spring Residence (Rumah 1 Lantai)", budgets: ["1", "2", "3", "4"] },
+            { name: "Cluster Spring Garden (Rumah 1 dan 2 Lantai)", budgets: ["1", "2", "3", "4"] },
+            { name: "Ruko Pancar Square 2 (Komersial 2 & 3 Lantai - Mulai 1.9 M)", budgets: ["2", "3", "4"] },
+            { name: "Cluster Spring Valley Ext. (Rumah 1 dan 2 Lantai - 90% Sold Out)", budgets: ["3", "4"] },
+            { name: "Cluster Centronia (Rumah Premium 2.5 Lantai - Rooftop)", budgets: ["3", "4"] },
+            { name: "Uptown Park @ CBD Sentul (Rumah Mewah 2 Lantai - Mulai 4 M)", budgets: ["4"] }
+        ];
+
+        // Logika Dynamic Button untuk Rencana Cara Bayar
+        const paymentSelect = document.getElementById('promoPaymentSelect');
+        const submitBtn = document.getElementById('promoSubmitBtn');
 
         // -------------------------------------------------------------
         // VALIDASI FORM & STATUS TOMBOL SUBMIT + MODAL KEBIJAKAN PRIVASI
@@ -864,12 +889,43 @@
             submitBtn.disabled = !isFormComplete;
         }
 
+        budgetSelect.addEventListener('change', function() {
+            const selectedBudget = this.value;
+            
+            // Bersihkan opsi lama (kecuali placeholder)
+            projectSelect.innerHTML = '<option value="" disabled selected class="bg-gray-900 text-white">-- Pilih Jenis Hunian / Properti --</option>';
+            projectSelect.disabled = false;
+
+            // Tambahkan opsi yang sesuai budget
+            projectsData.forEach(project => {
+                if (project.budgets.includes(selectedBudget)) {
+                    const opt = document.createElement('option');
+                    opt.value = project.name;
+                    opt.textContent = project.name;
+                    opt.className = "bg-gray-900 text-white";
+                    projectSelect.appendChild(opt);
+                }
+            });
+
+            // Perbarui status tombol setelah dropdown properti di-reset
+            validatePromoForm();
+        });
+
+        paymentSelect.addEventListener('change', function() {
+            const val = this.value;
+            if(val === 'Cash/Tunai') submitBtn.innerHTML = 'CEK DETAIL CASH SEKARANG';
+            else if(val === 'Bertahap 12x') submitBtn.innerHTML = 'CEK DETAIL BERTAHAP 12X SEKARANG';
+            else if(val === 'Bertahap 24x') submitBtn.innerHTML = 'CEK DETAIL BERTAHAP 24X SEKARANG';
+            else if(val === 'KPR') submitBtn.innerHTML = 'CEK DETAIL KPR SEKARANG';
+            else submitBtn.innerHTML = 'CEK DETAIL SEKARANG!';
+
+            validatePromoForm();
+        });
+
         // Listener perubahan pada seluruh kolom formulir
         leadNameInput.addEventListener('input', validatePromoForm);
         leadPhoneInput.addEventListener('input', validatePromoForm);
-        budgetSelect.addEventListener('change', validatePromoForm);
         projectSelect.addEventListener('change', validatePromoForm);
-        paymentSelect.addEventListener('change', validatePromoForm);
         privacyCheckbox.addEventListener('change', validatePromoForm);
         intentRadios.forEach(radio => {
             radio.addEventListener('change', validatePromoForm);
@@ -885,8 +941,10 @@
         const closePrivacyModalFooterBtn = document.getElementById('closePrivacyModalFooterBtn');
 
         function openPrivacyModal(e) {
-            e.preventDefault();
-            e.stopPropagation();
+            if (e) {
+                e.preventDefault();
+                e.stopPropagation();
+            }
             privacyModal.classList.remove('hidden');
             privacyModal.classList.add('flex');
             document.body.classList.add('overflow-hidden');
@@ -941,4 +999,43 @@
             validatePromoForm();
             
             const headerOffset = 90; 
-// ... existing code ... -->
+            const elementPosition = formContainer.getBoundingClientRect().top;
+            const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+            window.scrollTo({
+                 top: offsetPosition,
+                 behavior: "smooth"
+            });
+
+            formContainer.classList.add('ring-4', 'ring-yellow-400', 'scale-[1.02]');
+            setTimeout(() => {
+                formContainer.classList.remove('ring-4', 'ring-yellow-400', 'scale-[1.02]');
+            }, 1200);
+        }
+
+        // Handle Form Lead PROMO & CONVERSION TRACKING
+        document.getElementById('promoLeadForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const nama = document.getElementById('leadName').value;
+            const phone = document.getElementById('leadPhone').value;
+            const budgetOption = budgetSelect.options[budgetSelect.selectedIndex];
+            const budgetText = budgetOption ? budgetOption.text : "-";
+            const proyek = projectSelect.value || "Belum ditentukan"; 
+            const intent = document.querySelector('input[name="intent"]:checked').value;
+            const caraBayar = paymentSelect.value || "-";
+            
+            const waText = `Halo Tim Marketing ,%0ASentul City Property!%0A%0ASaya tertarik dengan hunian di kawasan Sentul City yang saya dapat dari website.%0A%0A- Nama: ${nama}%0A- No WhatsApp: ${phone}%0A- Budget: ${budgetText}%0A- Jenis Hunian: ${proyek}%0A- Rencana Pembelian: ${intent}%0A- Cara Bayar: ${caraBayar}%0A%0AMohon untuk info lebih lanjut.%0ATerima kasih!`;
+            const waUrl = `https://api.whatsapp.com/send?phone=628111808171&text=${waText}`;
+            
+            // Panggil fungsi Google Ads Conversion Tracking jika tersedia SEBELUM membuka WhatsApp
+            if (typeof gtag_report_conversion === 'function') {
+                gtag_report_conversion();
+            }
+            
+            // Buka WhatsApp di tab baru
+            window.open(waUrl, '_blank');
+        });
+    </script>
+</body>
+</html>
